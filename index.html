@@ -146,6 +146,17 @@ nav .btn{min-height:40px;padding:6px 16px;margin-left:6px}
 .tr ol{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:l}
 .tr ol li{padding-left:34px;position:relative;font-size:15px;counter-increment:l}
 .tr ol li::before{content:counter(l);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px/24px var(--fl);text-align:center}
+.tr .from{margin:0 0 10px;font-size:15px;color:var(--soft)} .tr .from b{color:var(--ink);font-size:18px}
+.tr .more{margin-bottom:14px;border-top:1px solid var(--line);padding-top:10px}
+.tr .more summary{cursor:pointer;list-style:none;font-weight:700;color:var(--teal);display:inline-flex;align-items:center;gap:6px;padding:6px 0}
+.tr .more summary::-webkit-details-marker{display:none}
+.tr .more summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.tr .more[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.tr .more .o,.tr .more[open] .c{display:none} .tr .more[open] .o{display:inline}
+.tr .more > *:not(summary){margin-top:12px}
+.exp ol.coll li.extra{display:none}
+.expmore{margin:14px 10px 0 0;background:none;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:8px 16px;font:600 14px/1.2 inherit;cursor:pointer;font-family:inherit}
+.expmore[hidden]{display:none}
 .tr .tools{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
 .tr .tools b{color:var(--ink)}
 .tr .btn{margin-top:auto;width:100%}
@@ -397,6 +408,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    <div class="exp">
     <h3>ដំណើរអាជីព</h3>
     <ol id="expList"></ol>
+    <button type="button" class="expmore" id="expMore" hidden></button>
     <a class="btn b-amber ln" href="https://www.linkedin.com/in/lykimsear" target="_blank" rel="noopener">មើល LinkedIn</a>
    </div>
   </div>
@@ -523,6 +535,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <script>
 {
 const TG = ""; // ដាក់ username Telegram ពិត ឧ. "cohubkh"
+const W = 'fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
 const tracks = [
  {id:"A",i:`<rect x="4" y="6" width="20" height="14" rx="2" ${W}/><path d="M9 24h10M14 20v4M9 15l3-3 3 2 4-4" ${W}/>`,c:"#1F7A72",lab:"Track A · Office & Documents",t:"Slide, Word និង Script ខ្មែរ",m:"ធ្វើ Slide ឯកសារ និង Script ជាមួយ AI",
   who:"បុគ្គលិកការិយាល័យ NGO គ្រូ និងអ្នកដែលត្រូវធ្វើ Slide ឬរបាយការណ៍ញឹកញាប់",
@@ -546,7 +559,6 @@ const tiers = [
  {id:"2",cls:"pop",lvl:"Tier 2 · កម្រិតពេញនិយម",t:"Live Walkthrough",f:"បង្រៀនផ្ទាល់តាម Zoom / Meet (១២០ នាទី)",li:["ធ្វើបង្ហាញផ្ទាល់ពីដើមដល់ចប់ និងសួរ-ឆ្លើយ (Q&A)","ជួយដោះស្រាយបញ្ហា និងពិនិត្យស្នាដៃ","វីដេអូ Replay ពេញលេញ","រួមទាំងវីដេអូ Video Vault នៃវគ្គនោះ"],p:"$35",u:"/ វគ្គ",o:"$49",k:"≈ 143,000៛ · តម្លៃជំនាន់ដំបូង",x:"ជំនាន់ដំបូង កំណត់ត្រឹម ១៥ នាក់",b:"កក់កន្លែង Live"},
  {id:"3",cls:"vip",lvl:"Tier 3 · ១ ទល់ ១ ពិសេស",t:"VIP 1-on-1 Build",f:"អនឡាញ ឬជួបផ្ទាល់នៅភ្នំពេញ (៣ × ៩០ នាទី)",li:["ធ្វើការងារពិតរបស់អ្នកជាមួយគ្នា (Slide, វីដេអូលក់ ឬ 2D)","SOP ផ្ទាល់ខ្លួន និង Skill ប្រើយូរអង្វែង","ណាត់ពេលតាមពេលវេលាដែលអ្នកងាយស្រួល"],p:"$99",u:"/ ៣ វគ្គ",o:"$149",k:"≈ 403,000៛ · សម្រាប់ ៣ នាក់ដំបូង",x:"តម្លៃធម្មតា: អនឡាញ $149 · ជួបផ្ទាល់នៅភ្នំពេញ $179",b:"កក់ VIP 1-on-1"}
 ];
-const W = 'fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const $ = id => document.getElementById(id);
 
@@ -574,9 +586,12 @@ const exp = [
  ["04/2022 – 11/2024", "IT Member → IT Manager → CTO Assistant", "WnK System Co. Ltd · ពេញម៉ោង"],
  ["10/2020 – 04/2022", "Information Technology Manager", "Nimith Jewelry · ភ្នំពេញ"]
 ];
-$("expList").innerHTML = exp.map(([y,r,o]) => r
- ? `<li><span class="yr">${y}</span><div><div class="role">${r}</div><div class="org">${o}</div></div></li>`
+$("expList").innerHTML = exp.map(([y,r,o],n) => r
+ ? `<li${n>3?' class="extra"':""}><span class="yr">${y}</span><div><div class="role">${r}</div><div class="org">${o}</div></div></li>`
  : `<li class="todo"><span class="yr">ឆ្នាំ ?</span><div><div class="role"><span>តួនាទី (ចាំបំពេញ)</span></div><div class="org">ក្រុមហ៊ុន / ស្ថាប័ន</div></div></li>`).join("");
+const el=$("expList"), em=$("expMore");
+if (exp.length > 4) { el.classList.add("coll"); em.hidden = false; em.textContent = "មើលដំណើរអាជីពទាំងអស់ (" + exp.length + ")";
+  em.addEventListener("click", () => { const c = el.classList.toggle("coll"); em.textContent = c ? "មើលដំណើរអាជីពទាំងអស់ (" + exp.length + ")" : "បង្រួមវិញ"; }); }
 const zoom=$("zoom"), zi=$("zoomImg");
 document.addEventListener("click", e => {
   const im = e.target.closest(".posters img, .gal img");
@@ -585,7 +600,7 @@ document.addEventListener("click", e => {
 });
 $("zoomClose").onclick = () => zoom.close();
 zoom.addEventListener("click", e => { if (e.target === zoom) zoom.close(); });
-$("trackList").innerHTML = tracks.map(x => `<article class="tr"><div class="top" style="--c:${x.c}"><span class="tic"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">${x.i}</svg></span><div class="lab">${x.lab}</div><h3>${x.t}</h3><p class="make">${x.m}</p></div><div class="body"><dl class="meta"><dt>សម្រាប់អ្នកណា</dt><dd>${x.who}</dd><dt>ចប់វគ្គ អ្នកនឹងធ្វើបាន</dt><dd>${x.out}</dd></dl><div class="lsn"><b>មេរៀន (${x.li.length})</b><ol>${x.li.map(l=>`<li>${l}</li>`).join("")}</ol></div><div class="tools"><b>ឧបករណ៍:</b> ${x.tools}</div><a class="btn b-teal" href="#enroll" data-t="${x.id}">ជ្រើស Track ${x.id}</a></div></article>`).join("");
+$("trackList").innerHTML = tracks.map(x => `<article class="tr"><div class="top" style="--c:${x.c}"><span class="tic"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">${x.i}</svg></span><div class="lab">${x.lab}</div><h3>${x.t}</h3><p class="make">${x.m}</p></div><div class="body"><p class="from">ចាប់ពី <b>$19</b> / វគ្គ · ${x.li.length} មេរៀន</p><details class="more"><summary><span class="c">មើលបន្ថែម</span><span class="o">បង្រួមវិញ</span></summary><dl class="meta"><dt>សម្រាប់អ្នកណា</dt><dd>${x.who}</dd><dt>ចប់វគ្គ អ្នកនឹងធ្វើបាន</dt><dd>${x.out}</dd></dl><div class="lsn"><b>មេរៀន (${x.li.length})</b><ol>${x.li.map(l=>`<li>${l}</li>`).join("")}</ol></div><div class="tools"><b>ឧបករណ៍:</b> ${x.tools}</div></details><a class="btn b-teal" href="#enroll" data-t="${x.id}">ជ្រើស Track ${x.id}</a></div></article>`).join("");
 $("tierList").innerHTML = tiers.map(x => `<article class="ti ${x.cls}">${x.cls==="pop"?'<span class="badge">ពេញនិយម</span>':""}<div class="lvl">${x.lvl}</div><h3>${x.t}</h3><p class="fmt">${x.f}</p><div class="price"><div class="pr1"><b>${x.p}</b><s>${x.o}</s><span>${x.u}</span></div><div class="khr">${x.k}</div><div class="px">${x.x}</div></div><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul><a class="btn ${x.cls==="vip"?"b-amber":"b-teal"}" href="#enroll" data-l="${x.id}">${x.b}</a></article>`).join("");
 $("cT").innerHTML = tracks.map((x,i) => `<label><input type="radio" name="t" id="t${x.id}" value="${x.id}" ${i===0?"checked":""}><span>Track ${x.id} · ${x.t}</span></label>`).join("");
 $("cL").innerHTML = tiers.map((x,i) => `<label><input type="radio" name="l" id="l${x.id}" value="${x.id}" ${i===1?"checked":""}><span>${x.t}</span></label>`).join("");
