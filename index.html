@@ -140,7 +140,7 @@ nav .btn{min-height:40px;padding:6px 16px;margin-left:6px}
 
 /* tracks */
 .tracks-band{background:var(--card)}
-.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:960px){.tracks{grid-template-columns:minmax(0,1fr)}}
 .tr{background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .tr .top{padding:22px;color:#fff;background:var(--c)}
@@ -148,9 +148,13 @@ nav .btn{min-height:40px;padding:6px 16px;margin-left:6px}
 .tr h3{margin-top:10px;font-size:22px}
 .tr .make{margin-top:8px;color:#ffffffd8;font-size:15px}
 .tr .body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
-.tr ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.tr li{padding-left:24px;position:relative;font-size:15px}
-.tr li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;border:3px solid var(--teal)}
+.tr .meta{margin:0;display:grid;gap:4px}
+.tr .meta dt{font-size:13px;font-weight:700;color:var(--teal)}
+.tr .meta dd{margin:0 0 8px;font-size:15px}
+.tr .lsn>b{font-size:13px;color:var(--teal)}
+.tr ol{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:l}
+.tr ol li{padding-left:34px;position:relative;font-size:15px;counter-increment:l}
+.tr ol li::before{content:counter(l);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 13px/24px var(--fl);text-align:center}
 .tr .tools{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
 .tr .tools b{color:var(--ink)}
 .tr .btn{margin-top:auto;width:100%}
@@ -429,10 +433,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  <div class="wrap">
   <div class="head">
    <h2>ជ្រើសរើសវគ្គដែលអ្នកត្រូវការ</h2>
-   <p>វគ្គនីមួយៗរៀនដាច់ដោយឡែក។ ចុច «ជ្រើស» ដើម្បីបន្តទៅចុះឈ្មោះ។</p>
+   <p>វគ្គនីមួយៗរៀនដាច់ដោយឡែក ហើយរៀនបានតាមកម្រិតទាំង ៣ (Video Vault, Live ១២០ នាទី ឬ VIP)។ ចុច «ជ្រើស» ដើម្បីបន្តទៅចុះឈ្មោះ។</p>
   </div>
   <div class="tracks" id="trackList"></div>
-  <p class="note">ចង់រៀនជំនាញផ្សេងទៀត (Word, Script, Caption ឬគេហទំព័រ)? សរសេរក្នុងកំណត់សម្គាល់ពេលចុះឈ្មោះ។</p>
+  <p class="note">ចង់រៀនជំនាញផ្សេងទៀត (Word, Script ឬ Caption)? សរសេរក្នុងកំណត់សម្គាល់ពេលចុះឈ្មោះ។</p>
  </div>
 </section>
 
@@ -440,7 +444,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  <div class="wrap">
   <div class="head">
    <h2>កម្រិតចូលរួម ៣ ជ្រើសតាមរបៀបរៀនរបស់អ្នក</h2>
-   <p>កម្រិតនីមួយៗប្រើបានជាមួយវគ្គណាមួយក្នុងចំណោម Track A, B ឬ C។</p>
+   <p>កម្រិតនីមួយៗប្រើបានជាមួយវគ្គណាមួយក្នុងចំណោម Track A, B, C ឬ D។</p>
   </div>
   <div class="tiers" id="tierList"></div>
   <p class="note">តម្លៃខាងលើជាតម្លៃជំនាន់ដំបូង មានកំណត់ចំនួនកន្លែង។ តម្លៃ ៛ ជាតម្លៃប្រហាក់ប្រហែល។ បង់តាម ABA KHQR។</p>
@@ -499,7 +503,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="faq">
    <details><summary>តើអ្នកបង្រៀនជាអ្នកជំនាញ AI ទេ?</summary><p>ខ្ញុំបានប្រើ AI ក្នុងការងារពិតអស់ ៣ ឆ្នាំ ហើយទើបចាប់ផ្តើមចែករំលែកជាវគ្គសិក្សា។ អ្វីដែលបង្រៀន គឺជាដំណើរការដែលខ្ញុំប្រើពិត ដើម្បីធ្វើ Poster វីដេអូ PPT និងមាតិកា។</p></details>
    <details><summary>តើវគ្គនេះសម្រាប់អ្នកណា?</summary><p>បុគ្គលិកការិយាល័យ NGO ម្ចាស់អាជីវកម្មតូច និងអ្នកលក់អនឡាញ ដែលចង់ប្រើ AI ធ្វើការងារពិតឱ្យលឿន។ មិនចាំបាច់មានចំណេះដឹងបច្ចេកទេស។</p></details>
-   <details><summary>តើត្រូវទិញកម្មវិធី AI ថ្លៃៗទេ?</summary><p>Track A ប្រើ Claude, Gemini និង Canva ($0)។ Track B ចំណាយប្រហែល $0–$10/ខែ និង Track C ប្រហែល $0–$20/ខែ។</p></details>
+   <details><summary>តើត្រូវទិញកម្មវិធី AI ថ្លៃៗទេ?</summary><p>Track A ប្រើ Claude, Gemini និង Canva ($0)។ Track B ចំណាយប្រហែល $0–$10/ខែ Track C ប្រហែល $0–$20/ខែ និង Track D ប្រើកម្មវិធីឥតគិតថ្លៃ ($0)។</p></details>
    <details><summary>រៀននៅទីណា និងរបៀបណា?</summary><p>Video Vault តាម Telegram / Cloud, Live តាម Zoom / Meet (១២០ នាទី), VIP អនឡាញ ឬជួបផ្ទាល់នៅភ្នំពេញ (៣ × ៩០ នាទី)។</p></details>
    <details><summary>បង់ប្រាក់ដោយរបៀបណា?</summary><p>ABA KHQR ច័ន្ទ–សៅរ៍ ម៉ោង 9:00–18:00។ ក្រុមការងារផ្ទៀងផ្ទាត់ ហើយផ្ញើ Link ចូលរៀនជូន។</p></details>
    <details><summary>ថ្ងៃ Live លើកក្រោយនៅពេលណា?</summary><p><span class="todo">កាលបរិច្ឆេទ Live រង់ចាំកំណត់</span> (ឧ. ម៉ោង 7:30 យប់)។</p></details>
@@ -527,12 +531,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 {
 const TG = ""; // ដាក់ username Telegram ពិត ឧ. "cohubkh"
 const tracks = [
- {id:"A",c:"#1F7A72",lab:"Track A · Office & Systems",t:"ការិយាល័យ និង Slide ខ្មែរ",m:"ធ្វើ Slide ក្រុមហ៊ុន និងសង្ខេបប្រជុំជាមួយ AI",li:["Slide ក្រុមហ៊ុន / ផលិតផល / បង្រៀន (១៣០+ Templates)","សង្ខេប Meeting & វិភាគចំណុចខ្សោយជាមួយ AI","គេហទំព័រ Daily Todo Task សម្រាប់ក្រុមការងារ","ឯកសារ Word & Office Prompt Sheet"],tools:"Claude + Gemini + Canva ($0)"},
- {id:"B",c:"#B4600A",lab:"Track B · Marketing & Sales",t:"Poster & វីដេអូលក់ផលិតផល",m:"ពីរូបថតទូរស័ព្ទ ទៅជា Poster និងវីដេអូ 9:16",li:["Poster លក់ផលិតផលកម្រិតស្ទូឌីយោ (10 នាទី)","រូបថតទូរស័ព្ទ → វីដេអូ 9:16 សម្រាប់ Boost","សំឡេង AI ខ្មែរ (TTS) + បង្កើត .SRT រហ័ស","Script, Caption & រូបមន្ត «១ ផលិតផល × ៣ Hook»"],tools:"ChatGPT/Claude + Gemini + CapCut"},
- {id:"C",c:"#0f4c47",lab:"Track C · 2D & Custom Skills",t:"2D, VFX & Skill ការពារកំហុស",m:"តួអង្គ 2D ដូចគ្នាគ្រប់ឈុត និងចលនាកាមេរ៉ា",li:["ចាក់សោតួអង្គ 2D ឱ្យដូចគ្នាគ្រប់ឈុត","Image-to-Video Camera Control & VFX","Character Prompt Pack & Skill Rules","ប្រព័ន្ធ /kimsear-edit Quality Gates"],tools:"Claude + Gemini + Flow/Kling + CapCut"}
+ {id:"A",c:"#1F7A72",lab:"Track A · Office & Systems",t:"ការិយាល័យ និង Slide ខ្មែរ",m:"ធ្វើ Slide ក្រុមហ៊ុន និងសង្ខេបប្រជុំជាមួយ AI",
+  who:"បុគ្គលិកការិយាល័យ NGO និងអ្នកដែលត្រូវធ្វើ Slide ឬរបាយការណ៍ញឹកញាប់",
+  out:"Slide ក្រុមហ៊ុនមួយឈុត និងសេចក្តីសង្ខេបប្រជុំ ដែលអ្នកធ្វើបានដោយខ្លួនឯងជាមួយ AI",
+  li:["ស្គាល់ Claude និង Gemini និងរបៀបសរសេរ Prompt ជាភាសាខ្មែរ","Slide ក្រុមហ៊ុន / ផលិតផល / បង្រៀន ពី Template ១៣០+","អក្សរខ្មែរ Unicode ក្នុង Slide ឱ្យស្អាត មិនខូចជើងអក្សរ","សង្ខេប Meeting និងវិភាគចំណុចខ្សោយជាមួយ AI","ឯកសារ Word និង Office Prompt Sheet","គេហទំព័រ Daily Todo Task សម្រាប់ក្រុមការងារ"],tools:"Claude + Gemini + Canva ($0)"},
+ {id:"B",c:"#B4600A",lab:"Track B · Marketing & Sales",t:"Poster & វីដេអូលក់ផលិតផល",m:"ពីរូបថតទូរស័ព្ទ ទៅជា Poster និងវីដេអូ 9:16",
+  who:"ម្ចាស់អាជីវកម្មតូច អ្នកលក់អនឡាញ និងអ្នកគ្រប់គ្រង Page",
+  out:"Poster លក់ផលិតផល និងវីដេអូ 9:16 មានសំឡេងខ្មែរ និងអក្សររត់ ត្រៀម Boost",
+  li:["ថតរូបផលិតផលដោយទូរស័ព្ទ ឱ្យ AI យកទៅប្រើបានល្អ","Poster លក់ផលិតផលកម្រិតស្ទូឌីយោ (10 នាទី)","រូបថតទូរស័ព្ទ → វីដេអូ 9:16 សម្រាប់ Boost","សំឡេង AI ខ្មែរ (TTS) និងបង្កើត .SRT រហ័ស","Script, Caption និងរូបមន្ត «១ ផលិតផល × ៣ Hook»","កាត់តជាមួយ CapCut និងរៀបចំ Post"],tools:"ChatGPT/Claude + Gemini + CapCut"},
+ {id:"C",c:"#0f4c47",lab:"Track C · 2D & Custom Skills",t:"2D, VFX & Skill ការពារកំហុស",m:"តួអង្គ 2D ដូចគ្នាគ្រប់ឈុត និងចលនាកាមេរ៉ា",
+  who:"អ្នកបង្កើតមាតិកា និងអ្នកដែលចង់ធ្វើរឿង ឬវីដេអូគំនូរជីវចល 2D",
+  out:"វីដេអូ 2D ខ្លីមួយ ដែលតួអង្គដូចគ្នាគ្រប់ឈុត និងមានចលនាកាមេរ៉ា",
+  li:["រចនាតួអង្គ 2D និង Character Prompt Pack","ចាក់សោតួអង្គឱ្យដូចគ្នាគ្រប់ឈុត","Image-to-Video Camera Control","VFX និងចលនាសម្រាប់ឈុតនីមួយៗ","Skill Rules ការពារកំហុស","ប្រព័ន្ធ /kimsear-edit Quality Gates","ផ្គុំជាវីដេអូពេញជាមួយ CapCut"],tools:"Claude + Gemini + Flow/Kling + CapCut"},
+ {id:"D",c:"#6b4fa0",lab:"Track D · Vibe Coding",t:"Vibe Coding សម្រាប់អ្នកចាប់ផ្តើម",m:"បង្កើតគេហទំព័រ ដោយប្រាប់ AI ជាភាសាធម្មតា",
+  who:"អ្នកមិនធ្លាប់សរសេរកូដ ម្ចាស់អាជីវកម្ម និងសិស្សនិស្សិត",
+  out:"គេហទំព័រផ្ទាល់ខ្លួនមួយ មានប៊ូតុង Telegram ហើយដាក់អនឡាញដោយឥតគិតថ្លៃ",
+  li:["Vibe Coding ជាអ្វី? សរសេរកូដដោយនិយាយជាមួយ AI","រៀបចំឧបករណ៍ (Claude, ChatGPT, GitHub)","គេហទំព័រដំបូងពី Prompt មួយ","កែ និងជួសជុលកំហុសជាមួយ AI","បន្ថែមទម្រង់ (Form) និងប៊ូតុង Telegram","ដាក់អនឡាញដោយឥតគិតថ្លៃលើ GitHub Pages","គម្រោងចុងក្រោយ: គេហទំព័រផ្ទាល់ខ្លួនរបស់អ្នក"],tools:"Claude + ChatGPT + Grok + DeepSeek + GitHub ($0)"}
 ];
 const tiers = [
- {id:"1",cls:"",lvl:"Tier 1 · រៀនដោយខ្លួនឯង",t:"Video Vault",f:"វីដេអូខ្លី ៥–១២ នាទី តាម Telegram / Cloud",li:["វីដេអូថតអេក្រង់ បង្ហាញគ្រប់ការចុច Prompt ខ្មែរ","Template PPT ១៣០+ និងឯកសារអនុវត្ត","រៀនពេលណាក៏បាន"],p:"$12",u:"/ វគ្គ",o:"$19",k:"≈ 49,000៛ · តម្លៃជំនាន់ដំបូង",x:"ទិញ ៣ វគ្គ: <b>$29</b> (ធម្មតា $45, ≈ 118,000៛)",b:"ជ្រើស Video Vault"},
+ {id:"1",cls:"",lvl:"Tier 1 · រៀនដោយខ្លួនឯង",t:"Video Vault",f:"វីដេអូខ្លី ៥–១២ នាទី តាម Telegram / Cloud",li:["វីដេអូថតអេក្រង់ បង្ហាញគ្រប់ការចុច Prompt ខ្មែរ","Template PPT ១៣០+ និងឯកសារអនុវត្ត","រៀនពេលណាក៏បាន"],p:"$12",u:"/ វគ្គ",o:"$19",k:"≈ 49,000៛ · តម្លៃជំនាន់ដំបូង",x:"ជ្រើសវគ្គណាក៏បាន ៣: <b>$29</b> (ធម្មតា $45, ≈ 118,000៛)",b:"ជ្រើស Video Vault"},
  {id:"2",cls:"pop",lvl:"Tier 2 · កម្រិតពេញនិយម",t:"Live Walkthrough",f:"បង្រៀនផ្ទាល់តាម Zoom / Meet (១២០ នាទី)",li:["ធ្វើឱ្យមើលផ្ទាល់ពីដើមដល់ចប់ + Q&A","ជំនួយដោះស្រាយបញ្ហា + ពិនិត្យស្នាដៃ","វីដេអូ Replay ពេញលេញ","រួមទាំងវីដេអូ Video Vault នៃវគ្គនោះ"],p:"$25",u:"/ វគ្គ",o:"$39",k:"≈ 102,000៛ · តម្លៃជំនាន់ដំបូង",x:"ជំនាន់ដំបូង កំណត់ត្រឹម ១៥ នាក់",b:"កក់កន្លែង Live"},
  {id:"3",cls:"vip",lvl:"Tier 3 · ១ ទល់ ១ ពិសេស",t:"VIP 1-on-1 Build",f:"អនឡាញ ឬជួបផ្ទាល់នៅភ្នំពេញ (៣ × ៩០ នាទី)",li:["ផលិតការងារពិតរបស់អ្នក (Slide, វីដេអូលក់ ឬ 2D)","SOP ផ្ទាល់ខ្លួន និង Skill ប្រើយូរអង្វែង","ណាត់ពេលតាមភាពងាយស្រួល"],p:"$99",u:"/ ៣ វគ្គ",o:"$149",k:"≈ 403,000៛ · សម្រាប់ ៣ នាក់ដំបូង",x:"តម្លៃធម្មតា: អនឡាញ $149 · ជួបផ្ទាល់នៅភ្នំពេញ $179",b:"កក់ VIP 1-on-1"}
 ];
@@ -584,7 +601,7 @@ document.addEventListener("click", e => {
 $("zoomClose").onclick = () => zoom.close();
 zoom.addEventListener("click", e => { if (e.target === zoom) zoom.close(); });
 $("skillList").innerHTML = skills.map(x => `<article class="sk"><span class="ic" style="--c:${x.c}"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">${x.i}</svg></span><h3>${x.t}</h3><div class="chips2">${x.k.map(k=>`<span>${k}</span>`).join("")}</div><p>${x.d}</p><div class="ex">${x.ex}</div></article>`).join("");
-$("trackList").innerHTML = tracks.map(x => `<article class="tr"><div class="top" style="--c:${x.c}"><div class="lab">${x.lab}</div><h3>${x.t}</h3><p class="make">${x.m}</p></div><div class="body"><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul><div class="tools"><b>ឧបករណ៍:</b> ${x.tools}</div><a class="btn b-teal" href="#enroll" data-t="${x.id}">ជ្រើស Track ${x.id}</a></div></article>`).join("");
+$("trackList").innerHTML = tracks.map(x => `<article class="tr"><div class="top" style="--c:${x.c}"><div class="lab">${x.lab}</div><h3>${x.t}</h3><p class="make">${x.m}</p></div><div class="body"><dl class="meta"><dt>សម្រាប់អ្នកណា</dt><dd>${x.who}</dd><dt>ចប់វគ្គ អ្នកនឹងធ្វើបាន</dt><dd>${x.out}</dd></dl><div class="lsn"><b>មេរៀន (${x.li.length})</b><ol>${x.li.map(l=>`<li>${l}</li>`).join("")}</ol></div><div class="tools"><b>ឧបករណ៍:</b> ${x.tools}</div><a class="btn b-teal" href="#enroll" data-t="${x.id}">ជ្រើស Track ${x.id}</a></div></article>`).join("");
 $("tierList").innerHTML = tiers.map(x => `<article class="ti ${x.cls}">${x.cls==="pop"?'<span class="badge">ពេញនិយម</span>':""}<div class="lvl">${x.lvl}</div><h3>${x.t}</h3><p class="fmt">${x.f}</p><div class="price"><div class="pr1"><b>${x.p}</b><s>${x.o}</s><span>${x.u}</span></div><div class="khr">${x.k}</div><div class="px">${x.x}</div></div><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul><a class="btn ${x.cls==="vip"?"b-amber":"b-teal"}" href="#enroll" data-l="${x.id}">${x.b}</a></article>`).join("");
 $("cT").innerHTML = tracks.map((x,i) => `<label><input type="radio" name="t" id="t${x.id}" value="${x.id}" ${i===0?"checked":""}><span>Track ${x.id} · ${x.t}</span></label>`).join("");
 $("cL").innerHTML = tiers.map((x,i) => `<label><input type="radio" name="l" id="l${x.id}" value="${x.id}" ${i===1?"checked":""}><span>${x.t}</span></label>`).join("");
