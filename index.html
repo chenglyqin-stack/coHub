@@ -237,16 +237,21 @@ details p{color:var(--soft);padding-bottom:14px;font-size:15px}
 .films figure{margin:0}
 .films video{display:block;width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;object-fit:cover}
 .films figcaption{font-size:14px;color:var(--soft);margin-top:8px}
-.posters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-@media(max-width:960px){.posters{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:480px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.posters img{display:block;width:100%;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);object-fit:cover}
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:980px}
+@media(max-width:560px){.posters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.posters img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);object-fit:contain;background:#fff;cursor:zoom-in}
+.gal img{cursor:zoom-in}
+.hint{font:400 13px/1 var(--fk);color:var(--soft);margin-left:8px}
+.zoom{border:0;padding:0;background:transparent;max-width:min(96vw,1280px);max-height:92vh}
+.zoom::backdrop{background:#000c}
+.zoom img{display:block;max-width:min(96vw,1280px);max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:10px}
+.zoom button{display:block;margin:10px auto 0;font:600 15px/1 var(--fk);background:var(--amber);color:#1b1300;border:0;border-radius:999px;padding:10px 22px;cursor:pointer}
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.gal{grid-template-columns:minmax(0,1fr)}}
 .gal figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.gal img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#fff}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff}
 .gal figcaption{padding:10px 14px;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
 .gal figcaption b{color:var(--ink);font-weight:600}
 
@@ -395,10 +400,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
   <h3 class="sub">វីដេអូ 9:16</h3>
   <div class="films" id="films"></div>
-  <h3 class="sub">Poster</h3>
+  <h3 class="sub">Poster <small class="hint">ចុចលើរូបដើម្បីមើលធំ</small></h3>
   <div class="posters" id="posters"></div>
-  <h3 class="sub">Slide មេរៀន</h3>
+  <h3 class="sub">Slide មេរៀន <small class="hint">ចុចលើរូបដើម្បីមើលធំ</small></h3>
   <div class="gal" id="gal"></div>
+  <dialog class="zoom" id="zoom"><img id="zoomImg" alt=""><button type="button" id="zoomClose">បិទ ✕</button></dialog>
  </div>
 </section>
 
@@ -500,6 +506,15 @@ const gal = [
  ["chicken","ចិញ្ចឹមមាន់៖ ៥ យ៉ាងត្រូវត្រៀម","៩ ស្លាយ"]
 ];
 $("gal").innerHTML = gal.map(([f,t,n]) => `<figure><img src="img/${f}.jpg" alt="Slide: ${t}" loading="lazy" width="1280" height="720"><figcaption><b>${t}</b><span>${n}</span></figcaption></figure>`).join("");
+
+const zoom=$("zoom"), zi=$("zoomImg");
+document.addEventListener("click", e => {
+  const im = e.target.closest(".posters img, .gal img");
+  if (!im || !zoom.showModal) return;
+  zi.src = im.src; zi.alt = im.alt; zoom.showModal();
+});
+$("zoomClose").onclick = () => zoom.close();
+zoom.addEventListener("click", e => { if (e.target === zoom) zoom.close(); });
 $("skillList").innerHTML = skills.map(x => `<article class="sk"><span class="ic" style="--c:${x.c}"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">${x.i}</svg></span><h3>${x.t}</h3><div class="chips2">${x.k.map(k=>`<span>${k}</span>`).join("")}</div><p>${x.d}</p><div class="ex">${x.ex}</div></article>`).join("");
 $("trackList").innerHTML = tracks.map(x => `<article class="tr"><div class="top" style="--c:${x.c}"><div class="lab">${x.lab}</div><h3>${x.t}</h3><p class="make">${x.m}</p></div><div class="body"><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul><div class="tools"><b>ឧបករណ៍:</b> ${x.tools}</div><a class="btn b-teal" href="#enroll" data-t="${x.id}">ជ្រើស Track ${x.id}</a></div></article>`).join("");
 $("tierList").innerHTML = tiers.map(x => `<article class="ti ${x.cls}">${x.cls==="pop"?'<span class="badge">ពេញនិយម</span>':""}<div class="lvl">${x.lvl}</div><h3>${x.t}</h3><p class="fmt">${x.f}</p><div class="price"><b>$ —</b><span>តម្លៃរង់ចាំកំណត់</span></div><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul><a class="btn ${x.cls==="vip"?"b-amber":"b-teal"}" href="#enroll" data-l="${x.id}">${x.b}</a></article>`).join("");
