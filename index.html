@@ -290,10 +290,17 @@ details p{color:var(--soft);padding-bottom:14px;font-size:15px}
 .zoom img{display:block;max-width:min(96vw,1280px);max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:10px}
 .zoom button{display:block;margin:10px auto 0;font:600 15px/1 var(--fk);background:var(--amber);color:#1b1300;border:0;border-radius:999px;padding:10px 22px;cursor:pointer}
 /* gallery */
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.gal{grid-template-columns:minmax(0,1fr)}}
-.gal figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.car{position:relative;max-width:900px;margin:0 auto}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:16px;scrollbar-width:none;outline-offset:4px}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;scroll-snap-align:center;margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.cbtn{position:absolute;top:calc(50% - 44px);width:46px;height:46px;border-radius:50%;border:0;background:#ffffffeb;color:#0f4c47;font:700 28px/1 var(--fl);box-shadow:0 6px 18px #0003;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.cbtn:hover{background:#fff}
+.cbtn.prev{left:12px}.cbtn.next{right:12px}
+@media(max-width:640px){.cbtn{display:none}}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots button{width:9px;height:9px;border-radius:5px;border:0;background:var(--line);padding:0;cursor:pointer;transition:width .2s,background .2s}
+.dots button[aria-current="true"]{background:var(--teal);width:26px}
 .gal img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff}
 .gal figcaption{padding:10px 14px;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
 .gal figcaption b{color:var(--ink);font-weight:600}
@@ -466,8 +473,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="films" id="films"></div>
   <h3 class="sub">Poster <small class="hint">ចុចលើរូបដើម្បីមើលធំ</small></h3>
   <div class="posters" id="posters"></div>
-  <h3 class="sub">Slide មេរៀន <small class="hint">ចុចលើរូបដើម្បីមើលធំ</small></h3>
-  <div class="gal" id="gal"></div>
+  <h3 class="sub">Slide មេរៀន <small class="hint">អូសឆ្វេង-ស្តាំ ឬចុចលើរូបដើម្បីមើលធំ</small></h3>
+  <div class="car" id="car">
+   <div class="gal" id="gal" tabindex="0" aria-label="Slide មេរៀន"></div>
+   <button type="button" class="cbtn prev" id="carPrev" aria-label="Slide មុន">‹</button>
+   <button type="button" class="cbtn next" id="carNext" aria-label="Slide បន្ទាប់">›</button>
+  </div>
+  <div class="dots" id="carDots"></div>
   <dialog class="zoom" id="zoom"><img id="zoomImg" alt=""><button type="button" id="zoomClose">បិទ ✕</button></dialog>
  </div>
 </section>
@@ -575,6 +587,27 @@ const gal = [
  ["chicken","ចិញ្ចឹមមាន់៖ ៥ យ៉ាងត្រូវត្រៀម","៩ ស្លាយ"]
 ];
 $("gal").innerHTML = gal.map(([f,t,n]) => `<figure><img src="img/${f}.jpg" alt="Slide: ${t}" loading="lazy" width="1280" height="720"><figcaption><b>${t}</b><span>${n}</span></figcaption></figure>`).join("");
+try {
+  const gl = $("gal"), dots = $("carDots"), box = $("car");
+  dots.innerHTML = gal.map((g, i) => `<button type="button" aria-label="Slide ${i + 1}"></button>`).join("");
+  const db = Array.from(dots.querySelectorAll("button"));
+  let cur = 0, paused = false, resume = null;
+  const mark = () => db.forEach((b, i) => b.setAttribute("aria-current", i === cur ? "true" : "false"));
+  const go = i => { cur = (i + gal.length) % gal.length; gl.scrollTo({ left: cur * gl.clientWidth, behavior: "smooth" }); mark(); };
+  gl.addEventListener("scroll", () => { const i = Math.round(gl.scrollLeft / Math.max(1, gl.clientWidth)); if (i !== cur) { cur = i; mark(); } }, { passive: true });
+  $("carPrev").addEventListener("click", () => go(cur - 1));
+  $("carNext").addEventListener("click", () => go(cur + 1));
+  db.forEach((b, i) => b.addEventListener("click", () => go(i)));
+  gl.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); } });
+  const hold = () => { paused = true; clearTimeout(resume); };
+  const later = () => { clearTimeout(resume); resume = setTimeout(() => { paused = false; }, 6000); };
+  box.addEventListener("mouseenter", hold); box.addEventListener("focusin", hold);
+  box.addEventListener("mouseleave", () => { paused = false; }); box.addEventListener("focusout", later);
+  box.addEventListener("touchstart", hold, { passive: true }); box.addEventListener("touchend", later, { passive: true });
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && gal.length > 1) setInterval(() => { const r = gl.getBoundingClientRect(); if (!paused && !document.hidden && r.bottom > 0 && r.top < innerHeight) go(cur + 1); }, 5000);
+  mark();
+} catch (err) { console.error("carousel", err); }
 
 /* Fill from LinkedIn: [years, role, company]. Rows with null stay as marked slots. */
 const exp = [
