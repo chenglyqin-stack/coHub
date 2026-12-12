@@ -166,7 +166,15 @@ nav .btn{min-height:40px;padding:6px 16px;margin-left:6px}
 .ti h3{font-size:24px}
 .ti .fmt{font-size:15px;color:var(--soft)}
 .ti.vip .fmt{color:#cfe9e4}
-.price{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-block:1px solid var(--line)}
+.price{display:grid;gap:6px;padding:14px 0;border-block:1px solid var(--line)}
+.pr1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price s{font:600 20px/1 var(--fl);color:var(--soft)}
+.ti.vip .price s{color:#cfe9e4}
+.price .khr{font-size:14px;font-weight:600;color:var(--teal)}
+.ti.vip .price .khr{color:var(--mint)}
+.price .px{font-size:14px;color:var(--soft)}
+.ti.vip .price .px{color:#cfe9e4}
+.price .px b{font:inherit;font-weight:700;color:inherit}
 .ti.vip .price{border-color:#ffffff26}
 .price b{font:700 40px/1 var(--fl)}
 .price span{font-size:14px;color:var(--soft)}
@@ -433,7 +441,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    <p>កម្រិតនីមួយៗប្រើបានជាមួយវគ្គណាមួយក្នុងចំណោម Track A, B ឬ C។</p>
   </div>
   <div class="tiers" id="tierList"></div>
-  <p class="note"><span class="todo">តម្លៃ $ នៅរង់ចាំក្រុមការងារកំណត់</span> · ដាក់តម្លៃពិតនៅទីនេះ មុនបើកលក់។</p>
+  <p class="note">តម្លៃខាងលើជាតម្លៃជំនាន់ដំបូង មានកំណត់ចំនួនកន្លែង។ តម្លៃ ៛ ជាតម្លៃប្រហាក់ប្រហែល។ បង់តាម ABA KHQR។</p>
  </div>
 </section>
 
@@ -522,9 +530,9 @@ const tracks = [
  {id:"C",c:"#0f4c47",lab:"Track C · 2D & Custom Skills",t:"2D, VFX & Skill ការពារកំហុស",m:"តួអង្គ 2D ដូចគ្នាគ្រប់ឈុត និងចលនាកាមេរ៉ា",li:["ចាក់សោតួអង្គ 2D ឱ្យដូចគ្នាគ្រប់ឈុត","Image-to-Video Camera Control & VFX","Character Prompt Pack & Skill Rules","ប្រព័ន្ធ /kimsear-edit Quality Gates"],tools:"Claude + Gemini + Flow/Kling + CapCut"}
 ];
 const tiers = [
- {id:"1",cls:"",lvl:"Tier 1 · រៀនដោយខ្លួនឯង",t:"Video Vault",f:"វីដេអូខ្លី ៥–១២ នាទី តាម Telegram / Cloud",li:["វីដេអូថតអេក្រង់ បង្ហាញគ្រប់ការចុច Prompt ខ្មែរ","Template PPT ១៣០+ និងឯកសារអនុវត្ត","រៀនពេលណាក៏បាន"],b:"ជ្រើស Video Vault"},
- {id:"2",cls:"pop",lvl:"Tier 2 · កម្រិតពេញនិយម",t:"Live Walkthrough",f:"បង្រៀនផ្ទាល់តាម Zoom / Meet (១២០ នាទី)",li:["ធ្វើឱ្យមើលផ្ទាល់ពីដើមដល់ចប់ + Q&A","ជំនួយដោះស្រាយបញ្ហា + ពិនិត្យស្នាដៃ","វីដេអូ Replay ពេញលេញ"],b:"កក់កន្លែង Live"},
- {id:"3",cls:"vip",lvl:"Tier 3 · ១ ទល់ ១ ពិសេស",t:"VIP 1-on-1 Build",f:"អនឡាញ ឬជួបផ្ទាល់នៅភ្នំពេញ (៣ × ៩០ នាទី)",li:["ផលិតការងារពិតរបស់អ្នក (Slide, វីដេអូលក់ ឬ 2D)","SOP ផ្ទាល់ខ្លួន និង Skill ប្រើយូរអង្វែង","ណាត់ពេលតាមភាពងាយស្រួល"],b:"កក់ VIP 1-on-1"}
+ {id:"1",cls:"",lvl:"Tier 1 · រៀនដោយខ្លួនឯង",t:"Video Vault",f:"វីដេអូខ្លី ៥–១២ នាទី តាម Telegram / Cloud",li:["វីដេអូថតអេក្រង់ បង្ហាញគ្រប់ការចុច Prompt ខ្មែរ","Template PPT ១៣០+ និងឯកសារអនុវត្ត","រៀនពេលណាក៏បាន"],p:"$12",u:"/ វគ្គ",o:"$19",k:"≈ 49,000៛ · តម្លៃជំនាន់ដំបូង",x:"ទិញ ៣ វគ្គ: <b>$29</b> (ធម្មតា $45, ≈ 118,000៛)",b:"ជ្រើស Video Vault"},
+ {id:"2",cls:"pop",lvl:"Tier 2 · កម្រិតពេញនិយម",t:"Live Walkthrough",f:"បង្រៀនផ្ទាល់តាម Zoom / Meet (១២០ នាទី)",li:["ធ្វើឱ្យមើលផ្ទាល់ពីដើមដល់ចប់ + Q&A","ជំនួយដោះស្រាយបញ្ហា + ពិនិត្យស្នាដៃ","វីដេអូ Replay ពេញលេញ","រួមទាំងវីដេអូ Video Vault នៃវគ្គនោះ"],p:"$25",u:"/ វគ្គ",o:"$39",k:"≈ 102,000៛ · តម្លៃជំនាន់ដំបូង",x:"ជំនាន់ដំបូង កំណត់ត្រឹម ១៥ នាក់",b:"កក់កន្លែង Live"},
+ {id:"3",cls:"vip",lvl:"Tier 3 · ១ ទល់ ១ ពិសេស",t:"VIP 1-on-1 Build",f:"អនឡាញ ឬជួបផ្ទាល់នៅភ្នំពេញ (៣ × ៩០ នាទី)",li:["ផលិតការងារពិតរបស់អ្នក (Slide, វីដេអូលក់ ឬ 2D)","SOP ផ្ទាល់ខ្លួន និង Skill ប្រើយូរអង្វែង","ណាត់ពេលតាមភាពងាយស្រួល"],p:"$99",u:"/ ៣ វគ្គ",o:"$149",k:"≈ 403,000៛ · សម្រាប់ ៣ នាក់ដំបូង",x:"តម្លៃធម្មតា: អនឡាញ $149 · ជួបផ្ទាល់នៅភ្នំពេញ $179",b:"កក់ VIP 1-on-1"}
 ];
 const W = 'fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
 const skills = [
@@ -574,7 +582,7 @@ $("zoomClose").onclick = () => zoom.close();
 zoom.addEventListener("click", e => { if (e.target === zoom) zoom.close(); });
 $("skillList").innerHTML = skills.map(x => `<article class="sk"><span class="ic" style="--c:${x.c}"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">${x.i}</svg></span><h3>${x.t}</h3><div class="chips2">${x.k.map(k=>`<span>${k}</span>`).join("")}</div><p>${x.d}</p><div class="ex">${x.ex}</div></article>`).join("");
 $("trackList").innerHTML = tracks.map(x => `<article class="tr"><div class="top" style="--c:${x.c}"><div class="lab">${x.lab}</div><h3>${x.t}</h3><p class="make">${x.m}</p></div><div class="body"><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul><div class="tools"><b>ឧបករណ៍:</b> ${x.tools}</div><a class="btn b-teal" href="#enroll" data-t="${x.id}">ជ្រើស Track ${x.id}</a></div></article>`).join("");
-$("tierList").innerHTML = tiers.map(x => `<article class="ti ${x.cls}">${x.cls==="pop"?'<span class="badge">ពេញនិយម</span>':""}<div class="lvl">${x.lvl}</div><h3>${x.t}</h3><p class="fmt">${x.f}</p><div class="price"><b>$ —</b><span>តម្លៃរង់ចាំកំណត់</span></div><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul><a class="btn ${x.cls==="vip"?"b-amber":"b-teal"}" href="#enroll" data-l="${x.id}">${x.b}</a></article>`).join("");
+$("tierList").innerHTML = tiers.map(x => `<article class="ti ${x.cls}">${x.cls==="pop"?'<span class="badge">ពេញនិយម</span>':""}<div class="lvl">${x.lvl}</div><h3>${x.t}</h3><p class="fmt">${x.f}</p><div class="price"><div class="pr1"><b>${x.p}</b><s>${x.o}</s><span>${x.u}</span></div><div class="khr">${x.k}</div><div class="px">${x.x}</div></div><ul>${x.li.map(l=>`<li>${l}</li>`).join("")}</ul><a class="btn ${x.cls==="vip"?"b-amber":"b-teal"}" href="#enroll" data-l="${x.id}">${x.b}</a></article>`).join("");
 $("cT").innerHTML = tracks.map((x,i) => `<label><input type="radio" name="t" id="t${x.id}" value="${x.id}" ${i===0?"checked":""}><span>Track ${x.id} · ${x.t}</span></label>`).join("");
 $("cL").innerHTML = tiers.map((x,i) => `<label><input type="radio" name="l" id="l${x.id}" value="${x.id}" ${i===1?"checked":""}><span>${x.t}</span></label>`).join("");
 
@@ -584,10 +592,10 @@ const build = () => {
  const nm = $("nm").value.trim(), nt = $("nt").value.trim();
  const lines = ["សួស្តី coHub! ខ្ញុំចង់ចុះឈ្មោះ៖",
   "• Track " + t.id + " · " + t.t,
-  "• " + l.lvl.split(" · ")[0] + " · " + l.t,
+  "• " + l.lvl.split(" · ")[0] + " · " + l.t + " (" + l.p + ")",
   "• ឈ្មោះ: " + (nm || "…")];
  if (nt) lines.push("• កំណត់សម្គាល់: " + nt);
- lines.push("សូមផ្ញើតម្លៃ និងកាលវិភាគមកខ្ញុំ។ អរគុណ!");
+ lines.push("សូមផ្ញើព័ត៌មានបង់ប្រាក់ និងកាលវិភាគមកខ្ញុំ។ អរគុណ!");
  const text = lines.join("\n");
  $("msg").textContent = text;
  $("tg").href = TG ? "https://t.me/" + TG + "?text=" + encodeURIComponent(text) : "#enroll";
