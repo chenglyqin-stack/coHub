@@ -424,7 +424,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    <div><div class="n">១</div><h3>Skill ការពារកំហុស</h3><p>ទទួលបានរូបមន្ត និងច្បាប់ត្រួតពិនិត្យ AI ឱ្យធ្វើត្រូវតាំងពីលើកទី ១ មិនខាតក្រេឌីតសាកល្បង។</p></div>
    <div><div class="n">២</div><h3>ភាសាខ្មែរធម្មជាតិ</h3><p>Khmer Prompt Playbook តាមបរិបទការិយាល័យ NGO និងចិត្តសាស្ត្រអ្នកទិញនៅកម្ពុជា។</p></div>
    <div><div class="n">៣</div><h3>គំរូប្រើភ្លាមៗ</h3><p>កញ្ចប់ PPT ១៣០+ ឈុត (ចម្រាញ់ពី ៥០០+), គំរូ Poster និងវីដេអូរួចជាស្រេច។</p></div>
-   <div><div class="n">៤</div><h3>បង់តែអ្វីដែលត្រូវការ</h3><p>ផ្នែកទាំង ៣ ដាច់ដោយឡែកពីគ្នា។ ជ្រើសតែជំនាញដែលអ្នកប្រើប្រចាំថ្ងៃ។</p></div>
+   <div><div class="n">៤</div><h3>បង់តែអ្វីដែលត្រូវការ</h3><p>វគ្គទាំង ៤ ដាច់ដោយឡែកពីគ្នា មិនជាន់គ្នា។ ជ្រើសតែជំនាញដែលអ្នកប្រើប្រចាំថ្ងៃ។</p></div>
   </div>
  </div>
 </section>
@@ -503,7 +503,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="faq">
    <details><summary>តើអ្នកបង្រៀនជាអ្នកជំនាញ AI ទេ?</summary><p>ខ្ញុំបានប្រើ AI ក្នុងការងារពិតអស់ ៣ ឆ្នាំ ហើយទើបចាប់ផ្តើមចែករំលែកជាវគ្គសិក្សា។ អ្វីដែលបង្រៀន គឺជាដំណើរការដែលខ្ញុំប្រើពិត ដើម្បីធ្វើ Poster វីដេអូ PPT និងមាតិកា។</p></details>
    <details><summary>តើវគ្គនេះសម្រាប់អ្នកណា?</summary><p>បុគ្គលិកការិយាល័យ NGO ម្ចាស់អាជីវកម្មតូច និងអ្នកលក់អនឡាញ ដែលចង់ប្រើ AI ធ្វើការងារពិតឱ្យលឿន។ មិនចាំបាច់មានចំណេះដឹងបច្ចេកទេស។</p></details>
-   <details><summary>តើត្រូវទិញកម្មវិធី AI ថ្លៃៗទេ?</summary><p>Track A ប្រើ Claude, Gemini និង Canva ($0)។ Track B ចំណាយប្រហែល $0–$10/ខែ Track C ប្រហែល $0–$20/ខែ និង Track D ប្រើកម្មវិធីឥតគិតថ្លៃ ($0)។</p></details>
+   <details><summary>តើត្រូវទិញកម្មវិធី AI ថ្លៃៗទេ?</summary><p>Track A និង D ប្រើកម្មវិធីឥតគិតថ្លៃ ($0)។ Track B ចំណាយប្រហែល $0–$10/ខែ និង Track C ប្រហែល $0–$20/ខែ។</p></details>
    <details><summary>រៀននៅទីណា និងរបៀបណា?</summary><p>Video Vault តាម Telegram / Cloud, Live តាម Zoom / Meet (១២០ នាទី), VIP អនឡាញ ឬជួបផ្ទាល់នៅភ្នំពេញ (៣ × ៩០ នាទី)។</p></details>
    <details><summary>បង់ប្រាក់ដោយរបៀបណា?</summary><p>ABA KHQR ច័ន្ទ–សៅរ៍ ម៉ោង 9:00–18:00។ ក្រុមការងារផ្ទៀងផ្ទាត់ ហើយផ្ញើ Link ចូលរៀនជូន។</p></details>
    <details><summary>ថ្ងៃ Live លើកក្រោយនៅពេលណា?</summary><p><span class="todo">កាលបរិច្ឆេទ Live រង់ចាំកំណត់</span> (ឧ. ម៉ោង 7:30 យប់)។</p></details>
@@ -531,26 +531,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 {
 const TG = ""; // ដាក់ username Telegram ពិត ឧ. "cohubkh"
 const tracks = [
- {id:"A",c:"#1F7A72",lab:"Track A · Office & Systems",t:"ការិយាល័យ និង Slide ខ្មែរ",m:"ធ្វើ Slide ក្រុមហ៊ុន និងសង្ខេបប្រជុំជាមួយ AI",
-  who:"បុគ្គលិកការិយាល័យ NGO និងអ្នកដែលត្រូវធ្វើ Slide ឬរបាយការណ៍ញឹកញាប់",
-  out:"Slide ក្រុមហ៊ុនមួយឈុត និងសេចក្តីសង្ខេបប្រជុំ ដែលអ្នកធ្វើបានដោយខ្លួនឯងជាមួយ AI",
-  li:["ស្គាល់ Claude និង Gemini និងរបៀបសរសេរ Prompt ជាភាសាខ្មែរ","Slide ក្រុមហ៊ុន / ផលិតផល / បង្រៀន ពី Template ១៣០+","អក្សរខ្មែរ Unicode ក្នុង Slide ឱ្យស្អាត មិនខូចជើងអក្សរ","សង្ខេប Meeting និងវិភាគចំណុចខ្សោយជាមួយ AI","ឯកសារ Word និង Office Prompt Sheet","គេហទំព័រ Daily Todo Task សម្រាប់ក្រុមការងារ"],tools:"Claude + Gemini + Canva ($0)"},
- {id:"B",c:"#B4600A",lab:"Track B · Marketing & Sales",t:"Poster & វីដេអូលក់ផលិតផល",m:"ពីរូបថតទូរស័ព្ទ ទៅជា Poster និងវីដេអូ 9:16",
+ {id:"A",c:"#1F7A72",lab:"Track A · Office & Documents",t:"Slide, Word និង Script ខ្មែរ",m:"ធ្វើ Slide ឯកសារ និង Script ជាមួយ AI",
+  who:"បុគ្គលិកការិយាល័យ NGO គ្រូ និងអ្នកដែលត្រូវធ្វើ Slide ឬរបាយការណ៍ញឹកញាប់",
+  out:"Slide ក្រុមហ៊ុនមួយឈុត ឯកសារ Word និង Script សម្រាប់បង្ហាញ ដែលអ្នកធ្វើបានដោយខ្លួនឯង",
+  li:["Prompt ខ្មែរជាមួយ Claude និង Gemini","Slide ក្រុមហ៊ុន / ផលិតផល / បង្រៀន ពី Template ១៣០+","អក្សរខ្មែរ Unicode ក្នុង Slide និង Word ឱ្យស្អាត មិនខូចជើងអក្សរ","ឯកសារ Word: លិខិត របាយការណ៍ និងសំណើ","សង្ខេប Meeting និងវិភាគចំណុចខ្សោយជាមួយ AI","Script សម្រាប់បង្ហាញ ឬថតមេរៀន","Office Prompt Sheet សម្រាប់ប្រើរាល់ថ្ងៃ"],tools:"Claude + Gemini + Canva ($0)"},
+ {id:"B",c:"#B4600A",lab:"Track B · Poster & Content",t:"Poster, Caption និងគំនិតមាតិកា",m:"ពីរូបថតទូរស័ព្ទ ទៅជា Poster និង Post លក់",
   who:"ម្ចាស់អាជីវកម្មតូច អ្នកលក់អនឡាញ និងអ្នកគ្រប់គ្រង Page",
-  out:"Poster លក់ផលិតផល និងវីដេអូ 9:16 មានសំឡេងខ្មែរ និងអក្សររត់ ត្រៀម Boost",
-  li:["ថតរូបផលិតផលដោយទូរស័ព្ទ ឱ្យ AI យកទៅប្រើបានល្អ","Poster លក់ផលិតផលកម្រិតស្ទូឌីយោ (10 នាទី)","រូបថតទូរស័ព្ទ → វីដេអូ 9:16 សម្រាប់ Boost","សំឡេង AI ខ្មែរ (TTS) និងបង្កើត .SRT រហ័ស","Script, Caption និងរូបមន្ត «១ ផលិតផល × ៣ Hook»","កាត់តជាមួយ CapCut និងរៀបចំ Post"],tools:"ChatGPT/Claude + Gemini + CapCut"},
- {id:"C",c:"#0f4c47",lab:"Track C · 2D & Custom Skills",t:"2D, VFX & Skill ការពារកំហុស",m:"តួអង្គ 2D ដូចគ្នាគ្រប់ឈុត និងចលនាកាមេរ៉ា",
-  who:"អ្នកបង្កើតមាតិកា និងអ្នកដែលចង់ធ្វើរឿង ឬវីដេអូគំនូរជីវចល 2D",
-  out:"វីដេអូ 2D ខ្លីមួយ ដែលតួអង្គដូចគ្នាគ្រប់ឈុត និងមានចលនាកាមេរ៉ា",
-  li:["រចនាតួអង្គ 2D និង Character Prompt Pack","ចាក់សោតួអង្គឱ្យដូចគ្នាគ្រប់ឈុត","Image-to-Video Camera Control","VFX និងចលនាសម្រាប់ឈុតនីមួយៗ","Skill Rules ការពារកំហុស","ប្រព័ន្ធ /kimsear-edit Quality Gates","ផ្គុំជាវីដេអូពេញជាមួយ CapCut"],tools:"Claude + Gemini + Flow/Kling + CapCut"},
+  out:"Poster លក់ផលិតផល Post ព័ត៌មាន និង Caption ដែលត្រៀមដាក់ Page",
+  li:["ថតរូបផលិតផលដោយទូរស័ព្ទ ឱ្យ AI យកទៅប្រើបានល្អ","Poster លក់ផលិតផលកម្រិតស្ទូឌីយោ (10 នាទី)","Poster ព័ត៌មាន និងបច្ចេកវិទ្យា សម្រាប់ Page","រកប្រធានបទ (Topic) និងគំនិតមាតិកា (Idea)","Hook ៣ វិនាទី និងរូបមន្ត «១ ផលិតផល × ៣ Hook»","Caption សម្រាប់ Facebook និង TikTok","ផែនការ Post ប្រចាំសប្តាហ៍"],tools:"ChatGPT/Claude + Gemini + Canva"},
+ {id:"C",c:"#0f4c47",lab:"Track C · Video & Voice",t:"វីដេអូ គំនូរជីវចល និងសំឡេង AI ខ្មែរ",m:"វីដេអូ 9:16 មនុស្សពិត 2D និងសំឡេងខ្មែរ",
+  who:"អ្នកបង្កើតមាតិកា អ្នកលក់ដែលចង់ Boost និងអ្នកចង់ធ្វើរឿង 2D",
+  out:"វីដេអូ 9:16 មួយ មានតួអង្គដូចគ្នាគ្រប់ឈុត សំឡេងខ្មែរ និងអក្សររត់",
+  li:["រូបថត → វីដេអូ 9:16 (Image-to-Video)","វីដេអូមនុស្សពិតជាមួយ AI","តួអង្គ 2D ដូចគ្នាគ្រប់ឈុត (Character Prompt Pack)","Camera Control និង VFX","សំឡេង AI ខ្មែរ (TTS) និង Voice Over","បង្កើត .SRT និងអក្សររត់រហ័ស","កាត់តជាមួយ CapCut និង Skill Rules ការពារកំហុស"],tools:"Claude + Gemini + Flow/Kling + CapCut"},
  {id:"D",c:"#6b4fa0",lab:"Track D · Vibe Coding",t:"Vibe Coding សម្រាប់អ្នកចាប់ផ្តើម",m:"បង្កើតគេហទំព័រ ដោយប្រាប់ AI ជាភាសាធម្មតា",
   who:"អ្នកមិនធ្លាប់សរសេរកូដ ម្ចាស់អាជីវកម្ម និងសិស្សនិស្សិត",
   out:"គេហទំព័រផ្ទាល់ខ្លួនមួយ មានប៊ូតុង Telegram ហើយដាក់អនឡាញដោយឥតគិតថ្លៃ",
-  li:["Vibe Coding ជាអ្វី? សរសេរកូដដោយនិយាយជាមួយ AI","រៀបចំឧបករណ៍ (Claude, ChatGPT, GitHub)","គេហទំព័រដំបូងពី Prompt មួយ","កែ និងជួសជុលកំហុសជាមួយ AI","បន្ថែមទម្រង់ (Form) និងប៊ូតុង Telegram","ដាក់អនឡាញដោយឥតគិតថ្លៃលើ GitHub Pages","គម្រោងចុងក្រោយ: គេហទំព័រផ្ទាល់ខ្លួនរបស់អ្នក"],tools:"Claude + ChatGPT + Grok + DeepSeek + GitHub ($0)"}
+  li:["Vibe Coding ជាអ្វី? សរសេរកូដដោយនិយាយជាមួយ AI","រៀបចំឧបករណ៍ (Claude, ChatGPT, GitHub)","Landing Page ដំបូងពី Prompt មួយ","កែ និងជួសជុលកំហុសជាមួយ AI","បន្ថែមទម្រង់ (Form) និងប៊ូតុង Telegram","ដាក់អនឡាញដោយឥតគិតថ្លៃលើ GitHub Pages","គម្រោងចុងក្រោយ: គេហទំព័រផ្ទាល់ខ្លួន ឬ Todo Web សម្រាប់ក្រុម"],tools:"Claude + ChatGPT + Grok + DeepSeek + GitHub ($0)"}
 ];
 const tiers = [
- {id:"1",cls:"",lvl:"Tier 1 · រៀនដោយខ្លួនឯង",t:"Video Vault",f:"វីដេអូខ្លី ៥–១២ នាទី តាម Telegram / Cloud",li:["វីដេអូថតអេក្រង់ បង្ហាញគ្រប់ការចុច Prompt ខ្មែរ","Template PPT ១៣០+ និងឯកសារអនុវត្ត","រៀនពេលណាក៏បាន"],p:"$12",u:"/ វគ្គ",o:"$19",k:"≈ 49,000៛ · តម្លៃជំនាន់ដំបូង",x:"ជ្រើសវគ្គណាក៏បាន ៣: <b>$29</b> (ធម្មតា $45, ≈ 118,000៛)",b:"ជ្រើស Video Vault"},
- {id:"2",cls:"pop",lvl:"Tier 2 · កម្រិតពេញនិយម",t:"Live Walkthrough",f:"បង្រៀនផ្ទាល់តាម Zoom / Meet (១២០ នាទី)",li:["ធ្វើឱ្យមើលផ្ទាល់ពីដើមដល់ចប់ + Q&A","ជំនួយដោះស្រាយបញ្ហា + ពិនិត្យស្នាដៃ","វីដេអូ Replay ពេញលេញ","រួមទាំងវីដេអូ Video Vault នៃវគ្គនោះ"],p:"$25",u:"/ វគ្គ",o:"$39",k:"≈ 102,000៛ · តម្លៃជំនាន់ដំបូង",x:"ជំនាន់ដំបូង កំណត់ត្រឹម ១៥ នាក់",b:"កក់កន្លែង Live"},
+ {id:"1",cls:"",lvl:"Tier 1 · រៀនដោយខ្លួនឯង",t:"Video Vault",f:"វីដេអូខ្លី ៥–១២ នាទី តាម Telegram / Cloud",li:["វីដេអូថតអេក្រង់ បង្ហាញគ្រប់ការចុច Prompt ខ្មែរ","Template PPT ១៣០+ និងឯកសារអនុវត្ត","រៀនពេលណាក៏បាន"],p:"$19",u:"/ វគ្គ",o:"$29",k:"≈ 78,000៛ · តម្លៃជំនាន់ដំបូង",x:"ទាំង ៤ វគ្គ: <b>$59</b> (ធម្មតា $89, ≈ 241,000៛)",b:"ជ្រើស Video Vault"},
+ {id:"2",cls:"pop",lvl:"Tier 2 · កម្រិតពេញនិយម",t:"Live Walkthrough",f:"បង្រៀនផ្ទាល់តាម Zoom / Meet (១២០ នាទី)",li:["ធ្វើឱ្យមើលផ្ទាល់ពីដើមដល់ចប់ + Q&A","ជំនួយដោះស្រាយបញ្ហា + ពិនិត្យស្នាដៃ","វីដេអូ Replay ពេញលេញ","រួមទាំងវីដេអូ Video Vault នៃវគ្គនោះ"],p:"$35",u:"/ វគ្គ",o:"$49",k:"≈ 143,000៛ · តម្លៃជំនាន់ដំបូង",x:"ជំនាន់ដំបូង កំណត់ត្រឹម ១៥ នាក់",b:"កក់កន្លែង Live"},
  {id:"3",cls:"vip",lvl:"Tier 3 · ១ ទល់ ១ ពិសេស",t:"VIP 1-on-1 Build",f:"អនឡាញ ឬជួបផ្ទាល់នៅភ្នំពេញ (៣ × ៩០ នាទី)",li:["ផលិតការងារពិតរបស់អ្នក (Slide, វីដេអូលក់ ឬ 2D)","SOP ផ្ទាល់ខ្លួន និង Skill ប្រើយូរអង្វែង","ណាត់ពេលតាមភាពងាយស្រួល"],p:"$99",u:"/ ៣ វគ្គ",o:"$149",k:"≈ 403,000៛ · សម្រាប់ ៣ នាក់ដំបូង",x:"តម្លៃធម្មតា: អនឡាញ $149 · ជួបផ្ទាល់នៅភ្នំពេញ $179",b:"កក់ VIP 1-on-1"}
 ];
 const W = 'fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
