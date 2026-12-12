@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>coHub course site redesign</title>
-<meta name="claude:search" content="A Khmer-first landing page for someone with three years of hands-on AI use at work who researches, compiles and shares hands-on AI experience and sells courses. Visitors see the skills taught, compare three course tracks and three access levels, then build a ready-to-send Telegram enrolment message. Deep teal bands, amber accents and an illustrated laptop, phone and poster. Similar to a course sales page or creator academy website.">
+<meta name="claude:search" content="A Khmer-first landing page for an IT professional (IT Manager, full-stack, co-founder) now a content creator with three years of hands-on AI use at work, who researches, compiles and shares hands-on AI experience and sells courses. Visitors see the skills taught, compare four course categories and three access levels, then build a ready-to-send Telegram enrolment message. Deep teal bands, amber accents and an illustrated laptop, phone and poster. Similar to a course sales page or creator academy website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -229,23 +229,31 @@ details p{color:var(--soft);padding-bottom:14px;font-size:15px}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.akick{display:inline-block;font:700 13px/1 var(--fl);letter-spacing:.08em;text-transform:uppercase;color:var(--teal);padding:7px 12px;border:1px solid var(--teal);border-radius:999px;margin-bottom:14px}
+.astats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+@media(max-width:720px){.astats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.astats div{padding:20px;border-radius:18px;background:var(--deep);color:#fff;display:grid;gap:6px}
+.astats b{font:700 40px/1 var(--fl);color:var(--amber)}
+.astats span{font-size:14px;color:#cfe9e4}
 .afacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:480px){.afacts{grid-template-columns:minmax(0,1fr)}}
-.afacts div{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.afacts div{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal)}
+.afacts .an{display:block;font:700 13px/1 var(--fl);color:var(--amber);margin-bottom:10px}
 .afacts b{display:block;font-size:17px;margin-bottom:6px}
 .afacts p{color:var(--soft);font-size:15px}
-.afacts .wide{grid-column:1/-1;border-color:var(--amber)}
-@media(max-width:480px){.afacts .wide{grid-column:auto}}
-.exp{padding:22px;border-radius:18px;background:var(--deep);color:#fff}
-.exp h3{margin-bottom:14px}
-.exp ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.exp li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px;border-radius:12px;background:#ffffff10}
+.exp{padding:24px;border-radius:18px;background:var(--deep);color:#fff}
+.exp h3{margin-bottom:18px}
+.exp ol{list-style:none;margin:0 0 0 8px;padding:0 0 0 22px;display:grid;gap:14px;border-left:2px solid #ffffff2e}
+.exp li{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px;border-radius:12px;background:#ffffff10}
+.exp li::before{content:"";position:absolute;left:-31px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--deep);border:3px solid var(--mint)}
+.exp li:first-child::before{background:var(--amber);border-color:var(--amber)}
+@media(max-width:480px){.exp li{grid-template-columns:minmax(0,1fr);gap:4px}}
 .exp .yr{font:700 14px/1.4 var(--fl);color:var(--mint)}
 .exp .role{font-weight:600}
 .exp .org{color:#cfe3e0;font-size:14px}
 .exp li.todo{border:1px dashed var(--amber);background:transparent}
 .exp li.todo span{color:var(--amber)}
-.exp .ln{display:inline-flex;margin-top:16px}
+.exp .ln{display:inline-flex;margin-top:18px}
 /* samples */
 .samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 @media(max-width:760px){.samples{grid-template-columns:minmax(0,1fr)}}
@@ -314,7 +322,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div>
    <div class="kick"><i></i>Researching · Compiling · Sharing</div>
    <h1>ខ្ញុំបានប្រើប្រាស់ AI ហើយចែករំលែកអ្វីដែលប្រើបានពិត</h1>
-   <p class="who">អតីត IT Manager និង Full-stack Developer · បច្ចុប្បន្នជា Content Creator</p>
+   <p class="who">IT Manager · Full-stack Developer · Co-founder · Content Creator</p>
    <p class="lead">ខ្ញុំស្រាវជ្រាវ ចងក្រង និងចែករំលែកបទពិសោធន៍ប្រើ AI ពិតៗ ពី Poster វីដេអូ សំឡេង AI ខ្មែរ ដល់គេហទំព័រ PPT និង Script។ អ្នកមិនចាំបាច់ចំណាយពេល ៣–៦ ខែ សាកល្បងដោយខ្លួនឯងទេ។</p>
    <div class="cta">
     <a class="btn b-amber" href="#tracks">មើលអ្វីដែលអ្នកនឹងរៀន</a>
@@ -361,7 +369,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
   <div class="honest">
    <span class="mark"><svg width="30" height="30" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="11" cy="11" r="2.6" fill="#fff"/></svg></span>
-   <div><h3>ថ្មីក្នុងការបង្រៀន មិនមែនថ្មីជាមួយ AI</h3><p>ខ្ញុំបានប្រើ AI ក្នុងការងារអស់ ៣ ឆ្នាំ។ coHub ជាលើកដំបូងដែលខ្ញុំចែករំលែកបទពិសោធន៍នេះជាវគ្គសិក្សា។ អ្វីដែលខ្ញុំបង្រៀន គឺជាការងារដែលខ្ញុំធ្វើរួចដោយខ្លួនឯង។</p></div>
+   <div><h3>៦+ ឆ្នាំក្នុងវិស័យ IT · ៣ ឆ្នាំប្រើ AI ក្នុងការងារពិត</h3><p>ខ្ញុំបង្រៀនតែប្រព័ន្ធការងារដែលខ្ញុំបានប្រើ និងបង្កើតលទ្ធផលពិតរួចហើយ ពី IT ដល់ Content។</p></div>
   </div>
  </div>
 </section>
@@ -369,20 +377,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <section class="band" style="padding-top:0" id="about">
  <div class="wrap">
   <div class="head">
-   <h2>ខ្ញុំជានរណា?</h2>
-   <p>ខ្ញុំមកពីផ្នែក IT។ ខ្ញុំធ្លាប់ជា IT Manager, Full-stack Developer ធ្វើការជាក្រុម និងជាជំនួយការ CTO។ ខ្ញុំជាសហស្ថាបនិក KBTC និង DeGen។ បច្ចុប្បន្ន ខ្ញុំជា Content Creator ហើយទទួលកាត់វីដេអូឱ្យស្ថាប័ន Agency។ ខ្ញុំបានប្រើ AI ក្នុងការងារពិតអស់រយៈពេល ៣ ឆ្នាំហើយ។ coHub ជាគម្រោងថ្មីរបស់ខ្ញុំ ដើម្បីចែករំលែកបទពិសោធន៍នោះ។</p>
+   <div class="akick">អំពីខ្ញុំ · Kimsear</div>
+   <h2>ពី IT Manager ដល់ Content Creator</h2>
+   <p>ខ្ញុំមានបទពិសោធន៍ជាង ៦ ឆ្នាំក្នុងវិស័យ IT ចាប់ពី IT Member ឡើងដល់ IT Manager និងជំនួយការ CTO ហើយជាសហស្ថាបនិក KBTC, DeGen និង CamboSwap។ បច្ចុប្បន្ន ខ្ញុំជា Content Creator ដែលប្រើ AI ក្នុងការងារពិតអស់ ៣ ឆ្នាំ។ នៅ coHub ខ្ញុំបង្រៀនប្រព័ន្ធការងារដែលខ្ញុំប្រើផ្ទាល់ មិនមែនទ្រឹស្តីទេ។</p>
+  </div>
+  <div class="astats">
+   <div><b>៦+</b><span>ឆ្នាំក្នុងវិស័យ IT</span></div>
+   <div><b>៣</b><span>ឆ្នាំប្រើ AI ក្នុងការងារ</span></div>
+   <div><b>៣</b><span>ក្រុមហ៊ុនជាសហស្ថាបនិក</span></div>
+   <div><b>៤</b><span>វគ្គ · ២៨ មេរៀន</span></div>
   </div>
   <div class="about">
    <div class="afacts">
-    <div class="wide"><b>ប្រើ AI ក្នុងការងារ ៣ ឆ្នាំ</b><p>ខ្ញុំប្រើ AI ក្នុងការងារពិតអស់ ៣ ឆ្នាំហើយ មិនមែនទើបតែសាកល្បងទេ។</p></div>
-    <div><b>IT Manager</b><p>ធ្លាប់ជា IT Manager នៅ WnK System Co. Ltd និង Nimith Jewelry។</p></div>
-    <div><b>Full-stack Developer</b><p>ជំនាញ React.js និង Full-stack ហើយធ្វើការជាក្រុម។</p></div>
-    <div><b>ឡើងតួនាទីនៅ WnK System</b><p>ពី IT Member ទៅ IT Manager ហើយក្លាយជាជំនួយការ CTO។</p></div>
-    <div><b>Slide មេរៀនធ្វើជាមួយ AI</b><p>Slide SMC, FVG, Trend និងចិត្តសាស្ត្រ Trading ដែលអ្នកឃើញខាងក្រោម ខ្ញុំធ្វើជាមួយ AI។</p></div>
-    <div class="wide"><b>សហស្ថាបនិក KBTC & DeGen · Content Creator</b><p>សហស្ថាបនិក (Co-founder) KBTC និង DeGen។ បច្ចុប្បន្នជា Content Creator កាត់វីដេអូឱ្យស្ថាប័ន Agency និងការងារ Content ខាងក្រៅ។</p></div>
+    <div><span class="an">01</span><b>IT & ប្រព័ន្ធ</b><p>IT Member → IT Manager → ជំនួយការ CTO នៅ WnK System Co. Ltd និង IT Manager នៅ Nimith Jewelry។</p></div>
+    <div><span class="an">02</span><b>Full-stack Development</b><p>React.js, Web3, Java និង Full-stack ក្នុងក្រុមអភិវឌ្ឍន៍។</p></div>
+    <div><span class="an">03</span><b>ដឹកនាំ & សហស្ថាបនិក</b><p>Co-founder KBTC, DeGen និង CamboSwap · Operations Supervisor នៅ Vertex Startup។</p></div>
+    <div><span class="an">04</span><b>Content & Digital Marketing</b><p>Content Creator, Digital Marketing Specialist និងកាត់វីដេអូឱ្យស្ថាប័ន Agency។</p></div>
    </div>
    <div class="exp">
-    <h3>បទពិសោធន៍ការងារ</h3>
+    <h3>ដំណើរអាជីព</h3>
     <ol id="expList"></ol>
     <a class="btn b-amber ln" href="https://www.linkedin.com/in/lykimsear" target="_blank" rel="noopener">មើល LinkedIn</a>
    </div>
@@ -481,7 +494,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  <div class="wrap">
   <div class="head"><h2>សំណួរញឹកញាប់</h2></div>
   <div class="faq">
-   <details><summary>តើអ្នកបង្រៀនជាអ្នកជំនាញ AI ទេ?</summary><p>ខ្ញុំបានប្រើ AI ក្នុងការងារពិតអស់ ៣ ឆ្នាំ ហើយទើបចាប់ផ្តើមចែករំលែកជាវគ្គសិក្សា។ អ្វីដែលបង្រៀន គឺជាដំណើរការដែលខ្ញុំប្រើពិត ដើម្បីធ្វើ Poster វីដេអូ PPT និងមាតិកា។</p></details>
+   <details><summary>តើអ្នកបង្រៀនជាអ្នកជំនាញ AI ទេ?</summary><p>ខ្ញុំមានបទពិសោធន៍ជាង ៦ ឆ្នាំក្នុងវិស័យ IT (IT Manager, Full-stack, ជំនួយការ CTO) និងប្រើ AI ក្នុងការងារពិតអស់ ៣ ឆ្នាំ។ អ្វីដែលបង្រៀន គឺជាដំណើរការដែលខ្ញុំប្រើពិត ដើម្បីធ្វើ Slide, Poster, វីដេអូ និងគេហទំព័រ។</p></details>
    <details><summary>តើវគ្គនេះសម្រាប់អ្នកណា?</summary><p>បុគ្គលិកការិយាល័យ NGO ម្ចាស់អាជីវកម្មតូច និងអ្នកលក់អនឡាញ ដែលចង់ប្រើ AI ធ្វើការងារពិតឱ្យលឿន។ មិនចាំបាច់មានចំណេះដឹងបច្ចេកទេស។</p></details>
    <details><summary>តើត្រូវទិញកម្មវិធី AI ថ្លៃៗទេ?</summary><p>Track A និង D ប្រើកម្មវិធីឥតគិតថ្លៃ ($0)។ Track B ចំណាយប្រហែល $0–$10/ខែ និង Track C ប្រហែល $0–$20/ខែ។</p></details>
    <details><summary>រៀននៅទីណា និងរបៀបណា?</summary><p>Video Vault តាម Telegram / Cloud, Live តាម Zoom / Meet (១២០ នាទី), VIP អនឡាញ ឬជួបផ្ទាល់នៅភ្នំពេញ (៣ × ៩០ នាទី)។</p></details>
