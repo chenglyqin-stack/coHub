@@ -385,7 +385,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .ti.vip .ask{color:var(--mint);border-color:#ffffff26}
 .feat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:start;margin-bottom:8px}
 @media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
-.feat video{display:block;width:100%;max-width:420px;aspect-ratio:3/4;border-radius:16px;background:#000;object-fit:cover}
+.feat .rv{position:relative;width:100%;max-width:400px}
+.feat video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;object-fit:cover;box-shadow:0 30px 60px -25px rgba(8,43,40,.55)}
+.snd{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;padding:9px 14px;font:600 13px/1 var(--fb, inherit);background:rgba(0,0,0,.6);color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
+.snd:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .site{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
 .site img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .site .in{padding:18px 20px;display:grid;gap:8px}
@@ -436,7 +439,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="screen real"><img src="img/kafe_mlob.jpg" alt=""></div>
     <div class="base"></div>
    </div>
-   <div class="phone"><div class="vid"><img src="img/edit_12_styles.jpg" alt=""><div class="play"></div></div></div>
+   <div class="phone"><div class="vid"><img src="img/edit_reel.jpg" alt=""><div class="play"></div></div></div>
    <div class="poster real"><img src="img/p_ai_1_cover.jpg" alt=""></div>
    <div class="tag a">Plan</div>
    <div class="tag c">Design · Build</div>
@@ -544,10 +547,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    <p>ស្នាដៃទាំងនេះធ្វើតាម ៥ ដំណាក់កាលខាងលើ។ អ្នកនឹងរៀនធ្វើតាមវិធីដូចគ្នា។</p>
   </div>
   <div class="feat">
-   <figure style="margin:0">
-    <h3 class="sub" style="margin-top:0"><span class="pill">ថ្មី</span>វីដេអូ ១ ដុំ × ១២ ស្ទីលកាត់ត</h3>
-    <video src="media/edit_12_styles.mp4" poster="img/edit_12_styles.jpg" controls preload="none" playsinline></video>
-    <figcaption class="hint" style="margin:10px 0 0;display:block;line-height:1.6">ថតតែម្តង ហើយកាត់តជា ១២ ស្ទីលផ្សេងគ្នា ដោយប្រើ Edit Skill របស់យើង។ ក្រាហ្វិកមិនបាំងមុខ អក្សររត់នៅក្រោមចង្កា និងមានសំឡេង SFX តាមចលនា។</figcaption>
+   <figure style="margin:0" class="reel">
+    <h3 class="sub" style="margin-top:0"><span class="pill">ថ្មី</span>វីដេអូ ១ ដុំ → ១២ ស្ទីលកាត់ត</h3>
+    <div class="rv">
+     <video id="reelV" src="media/edit_reel.mp4" poster="img/edit_reel.jpg" autoplay muted loop playsinline preload="metadata"></video>
+     <button type="button" id="reelSnd" class="snd" aria-label="បើកសំឡេង">🔇 បើកសំឡេង</button>
+    </div>
+    <figcaption class="hint" style="margin:10px 0 0;display:block;line-height:1.6">ថតតែម្តង ហើយ AI Edit Skill របស់យើងកាត់តជា ១២ ស្ទីល៖ ក្រាហ្វិកមិនបាំងមុខ អក្សររត់នៅក្រោមចង្កា ប្តូរពណ៌ជញ្ជាំងតាមស្ទីល ដាក់មនុស្សនៅមុខក្រាហ្វិក និង SFX តាមចលនា។</figcaption>
    </figure>
    <div>
     <h3 class="sub" style="margin-top:0"><span class="pill">ថ្មី</span>គេហទំព័រដែលយើងទើបធ្វើ</h3>
@@ -750,6 +756,11 @@ $("expList").innerHTML = exp.map(([y,r,o],n) => `<li${n>3?' class="extra"':""}><
 const el=$("expList"), em=$("expMore");
 if (exp.length > 4) { el.classList.add("coll"); em.hidden = false; em.textContent = "មើលដំណើរអាជីពទាំងអស់ (" + exp.length + ")";
   em.addEventListener("click", () => { const c = el.classList.toggle("coll"); em.textContent = c ? "មើលដំណើរអាជីពទាំងអស់ (" + exp.length + ")" : "បង្រួមវិញ"; }); }
+
+try { const v=$("reelV"), b=$("reelSnd");
+ b.addEventListener("click", () => { v.muted=!v.muted; if(!v.muted){ v.currentTime=0; v.play(); } b.textContent = v.muted ? "🔇 បើកសំឡេង" : "🔊 បិទសំឡេង"; });
+ if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); v.controls=true; }
+} catch(e) { console.error("reel", e); }
 const zoom=$("zoom"), zi=$("zoomImg");
 document.addEventListener("click", e => {
   const im = e.target.closest(".posters img, .gal img");
